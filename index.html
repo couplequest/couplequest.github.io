@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoupleQuest · Votre couple, en mode aventure</title>
+<meta name="description" content="Chaque jour, une quête à deux. Vous répondez chacun de votre côté, puis tout se dévoile.">
+<meta property="og:title" content="CoupleQuest · Votre couple, en mode aventure">
+<meta property="og:description" content="Chaque jour, une quête à deux. Vous répondez chacun de votre côté, puis tout se dévoile.">
+<meta property="og:image" content="https://couplequest.github.io/assets/icone-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/png" href="assets/icone-64.png">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<style>
+  :root {
+    --ivoire: #FFF8F3; --cacao: #302729; --cacao80: #4A3F41; --cacao60: #7A6A6D;
+    --rose: #D85F7A; --rose-texte: #B4405C; --rose50: #FBE9ED;
+    --abricot50: #FCEBE1; --peche: #FCECE5; --blush: #F2DFDA;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--ivoire); color: var(--cacao); display: flex; flex-direction: column;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .mosaique { position: fixed; inset: -40px 0; display: flex; flex-direction: column; justify-content: center;
+    gap: 22px; opacity: .6; pointer-events: none;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(-4deg) scale(1.08); transition: transform .8s ease-out; }
+  .rangee { display: flex; gap: 22px; width: max-content; animation: defile 45s linear infinite; }
+  .rangee:nth-child(even) { animation-direction: reverse; animation-duration: 55s; }
+  .tuile { width: 190px; height: 150px; flex: none; border-radius: 30px; display: grid; place-items: center; }
+  .tuile img { max-width: 72%; max-height: 78%; }
+  .tuile.t0 { background: var(--peche); } .tuile.t1 { background: var(--rose50); }
+  .tuile.t2 { background: var(--abricot50); } .tuile.t3 { background: var(--blush); }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  .voile { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 46% 52% at 50% 48%, var(--ivoire) 40%, rgba(255,248,243,.86) 68%, rgba(255,248,243,.35) 100%); }
+
+  main { position: relative; flex: 1; display: grid; place-items: center; padding: 64px 24px 40px; text-align: center; }
+  .coeur { position: relative; display: block; margin: 0 auto 26px; padding: 0; border: 0; background: none;
+    cursor: pointer; width: 104px; height: 104px; animation: flotte 5s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+  .logo { width: 104px; height: 104px; border-radius: 28px; display: block;
+    box-shadow: 0 18px 40px rgba(216,95,122,.28), 0 2px 6px rgba(48,39,41,.06); }
+  .coeur.bat .logo { animation: bat .9s ease-out; }
+  @keyframes flotte { 50% { transform: translateY(-8px) rotate(-2deg); } }
+  @keyframes bat { 0% { transform: scale(1); } 14% { transform: scale(1.18); } 28% { transform: scale(.97); }
+    42% { transform: scale(1.12); } 70%, 100% { transform: scale(1); } }
+  .eclat { position: absolute; left: 50%; top: 50%; color: var(--rose); font-size: 22px; pointer-events: none;
+    animation: eclat 1s ease-out forwards; }
+  @keyframes eclat { from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+    to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--r)); opacity: 0; } }
+  .nom { color: var(--rose-texte); font-weight: 800; font-size: .82rem; letter-spacing: .22em; margin: 0 0 18px; }
+  h1 { margin: 0; font: 800 clamp(2.6rem, 6.4vw, 4.6rem)/1.05 ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -0.025em; }
+  h1 em { display: block; font: italic 600 1.08em/1.05 ui-serif, "New York", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.01em; color: var(--rose); padding: 0 .08em;
+    background: linear-gradient(105deg, var(--rose) 42%, #F7C2A8 50%, var(--rose) 58%) 100% 0 / 260% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: brille 4.5s ease-in-out infinite; }
+  @keyframes brille { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+  .sous { color: var(--cacao80); font-size: 1.18rem; max-width: 30em; margin: 22px auto 34px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: var(--cacao); color: #fff; text-decoration: none;
+    padding: 11px 22px 11px 18px; border-radius: 14px; box-shadow: 0 10px 26px rgba(48,39,41,.22);
+    transition: transform .15s, box-shadow .15s; }
+  .store:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(48,39,41,.28); }
+  .store svg { width: 26px; height: 26px; fill: currentColor; }
+  .store span { display: flex; flex-direction: column; line-height: 1.1; text-align: left; font-weight: 600; font-size: 1.2rem; }
+  .store small { font-weight: 500; font-size: .7rem; opacity: .85; }
+  .note { margin: 18px 0 0; color: var(--cacao60); font-size: .92rem; }
+
+  footer { position: relative; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    max-width: 960px; width: 100%; margin: 0 auto; padding: 22px 24px 28px; color: var(--cacao60); font-size: .9rem; }
+  footer nav { display: flex; gap: 22px; }
+  footer a { color: var(--cacao60); text-decoration: none; }
+  footer a:hover { color: var(--rose-texte); }
+
+  @media (max-width: 600px) {
+    .tuile { width: 130px; height: 104px; border-radius: 22px; }
+    .mosaique, .rangee { gap: 14px; }
+    .voile { background: radial-gradient(ellipse 80% 46% at 50% 46%, var(--ivoire) 45%, rgba(255,248,243,.88) 75%, rgba(255,248,243,.45) 100%); }
+    footer { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .coeur { animation: none; } .mosaique { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="mosaique" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+
+<main>
+  <div>
+    <button class="coeur" type="button" aria-label="Faire battre le cœur de CoupleQuest">
+      <img class="logo" src="assets/icone-512.png" alt="Logo de CoupleQuest">
+    </button>
+    <p class="nom">COUPLEQUEST</p>
+    <h1>Votre couple,<em>en mode aventure</em></h1>
+    <p class="sous">Chaque jour, une quête à deux. Vous répondez chacun de votre côté,
+      puis tout se dévoile.</p>
+    <a class="store" href="#" aria-label="Bientôt sur l'App Store">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.150.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.42-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+      <span><small>Bientôt sur</small>l'App Store</span>
+    </a>
+    <p class="note">Essayer gratuitement</p>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 CoupleQuest</span>
+  <nav>
+    <a href="policy/">Confidentialité</a>
+    <a href="mailto:couplequest.contact@gmail.com">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  const images = ['cat_fun', 'icone_deux_coeurs', 'fin_trophee', 'calendrier_coeur',
+    'cat_futur', 'icone_de', 'attente_sablier', 'jeune_plante', 'cat_nostalgie', 'icone_bague',
+    'icone_telephone_coeur', 'icone_maison', 'icone_plante'];
+  const mosaique = document.querySelector('.mosaique');
+  for (let r = 0; r < 6; r++) {
+    const rangee = document.createElement('div');
+    rangee.className = 'rangee';
+    const decalage = (r * 4) % images.length;
+    const ordre = images.slice(decalage).concat(images.slice(0, decalage));
+    for (const tour of [0, 1]) ordre.forEach((nom, i) => {
+      const tuile = document.createElement('div');
+      tuile.className = 'tuile t' + ((i + r) % 4);
+      tuile.innerHTML = '<img src="assets/' + nom + '.png" alt="">';
+      rangee.appendChild(tuile);
+    });
+    mosaique.appendChild(rangee);
+  }
+
+  const coeur = document.querySelector('.coeur');
+  coeur.addEventListener('click', () => {
+    coeur.classList.remove('bat');
+    void coeur.offsetWidth;
+    coeur.classList.add('bat');
+    if (navigator.vibrate) navigator.vibrate([30, 80, 30]);
+    for (let i = 0; i < 9; i++) {
+      const eclat = document.createElement('span');
+      const angle = (i / 9) * Math.PI * 2 + Math.random() * .5;
+      const distance = 70 + Math.random() * 50;
+      eclat.className = 'eclat';
+      eclat.textContent = '♥';
+      eclat.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+      eclat.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+      eclat.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+      eclat.style.fontSize = 14 + Math.random() * 14 + 'px';
+      coeur.appendChild(eclat);
+      eclat.addEventListener('animationend', () => eclat.remove());
+    }
+  });
+
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    addEventListener('mousemove', (e) => {
+      mosaique.style.setProperty('--dx', (e.clientX / innerWidth - .5) * -30 + 'px');
+      mosaique.style.setProperty('--dy', (e.clientY / innerHeight - .5) * -30 + 'px');
+    });
+  }
+</script>
+</body>
+</html>
